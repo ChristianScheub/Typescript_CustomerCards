@@ -1,13 +1,10 @@
 import React, { CSSProperties } from "react";
 import { Button } from "react-bootstrap";
 import { IconType } from "react-icons";
+import { ButtonAlignment } from "./buttonAlignment";
 
 
-export enum ButtonAlignment {
-  LEFT = "LEFT",
-  CENTER = "CENTER",
-  RIGHT = "RIGHT",
-}
+
 
 interface FloatingBtnProps {
   alignment: ButtonAlignment;

@@ -1,7 +1,8 @@
 import React from "react";
 import "./CustomerCardView.css";
 import Card from "../../ui/Card/Card";
-import FloatingBtn, { ButtonAlignment } from "../../ui/floatingBtn/floatingBtn";
+import FloatingBtn from "../../ui/floatingBtn/floatingBtn";
+import { ButtonAlignment } from "../../ui/floatingBtn/buttonAlignment";
 import { IoAddOutline } from "react-icons/io5";
 import { CustomerCard } from "../../types/CustomerCard";
 import { useTranslation } from "react-i18next";

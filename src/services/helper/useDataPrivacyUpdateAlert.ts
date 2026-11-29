@@ -34,7 +34,7 @@ const useDataPrivacyUpdateAlert = () => {
     };
 
     checkPrivacyUpdate();
-  }, []);
+  }, [t]);
 };
 
 export default useDataPrivacyUpdateAlert;

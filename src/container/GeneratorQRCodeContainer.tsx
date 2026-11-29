@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useMemo } from "react";
 import QRCodeGeneratorView from "../views/QRCodeGeneratorView";
 
 interface QRCodeGeneratorContainerProps {
@@ -12,19 +12,10 @@ const QRCodeGeneratorContainer: React.FC<QRCodeGeneratorContainerProps> = ({
   size = 128,
   color = "#000000",
 }) => {
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    try {
-      if (value.length === 0) {
-        throw new Error("The QR Code shouldn t be 0");
-      }
-      setError(null);
-    } catch (err: unknown) {
-      if (err instanceof Error) setError(err.message);
-      else setError(String(err));
-    }
-  }, [value]);
+  const error = useMemo<string | null>(
+    () => (value.length === 0 ? "The QR Code shouldn t be 0" : null),
+    [value]
+  );
 
   return <QRCodeGeneratorView value={value} size={size} color={color} error={error} />;
 };

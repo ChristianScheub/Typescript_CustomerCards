@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useMemo } from "react";
 import { validateInput } from "../services/helper/validateInput";
 import { CardTypeEnum } from "../types/BarcodeTypes";
 import BarcodeGeneratorView from "../views/BarcodeGeneratorView";
@@ -16,9 +16,7 @@ const BarcodeGeneratorContainer: React.FC<BarcodeGeneratorContainerProps> = ({
   width,
   color = "#000000",
 }) => {
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
+  const error = useMemo<string | null>(() => {
     try {
       validateInput(value);
 
@@ -29,10 +27,9 @@ const BarcodeGeneratorContainer: React.FC<BarcodeGeneratorContainerProps> = ({
         throw new Error("UPC-A needs to have 11 or 12 numbers.");
       }
 
-      setError(null); // Reset error state on valid input
+      return null;
     } catch (err: unknown) {
-      if (err instanceof Error) setError(err.message);
-      else setError(String(err));
+      return err instanceof Error ? err.message : String(err);
     }
   }, [value, type]);
 

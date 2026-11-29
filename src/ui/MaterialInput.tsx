@@ -27,13 +27,12 @@ const MaterialInput: React.FC<MaterialInputProps> = ({
   const [finalInWhite, setFinalInWhite] = useState(inWhite);
 
   useEffect(() => {
-    const parentElement = document.querySelector('.darkMode');
-
-    if((inWhite===undefined||inWhite===false) &&parentElement){
+    // Dark mode is detected from the DOM after mount
+    if (!inWhite && document.querySelector('.darkMode')) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setFinalInWhite(true);
     }
-  }, []);
+  }, [inWhite]);
   
   return (
     <div>
@@ -59,8 +58,10 @@ const MaterialInput: React.FC<MaterialInputProps> = ({
             },
           },
         } : undefined}
-        InputLabelProps={finalInWhite ? { style: { color: "white" } } : undefined}
-        InputProps={finalInWhite ? { style: { color: "white" } } : undefined}
+        slotProps={finalInWhite ? {
+          inputLabel: { style: { color: "white" } },
+          input: { style: { color: "white" } },
+        } : undefined}
       />
     </div>
   );

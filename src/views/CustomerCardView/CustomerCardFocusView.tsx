@@ -4,7 +4,8 @@ import BarcodeGeneratorContainer from "../../container/GeneratorBarcodeContainer
 import { CardTypeEnum } from "../../types/BarcodeTypes";
 import { FaTrash } from "react-icons/fa";
 import Popup from "../../ui/Popup/Popup";
-import FloatingBtn, { ButtonAlignment } from "../../ui/floatingBtn/floatingBtn";
+import FloatingBtn from "../../ui/floatingBtn/floatingBtn";
+import { ButtonAlignment } from "../../ui/floatingBtn/buttonAlignment";
 import { CustomerCard } from "../../types/CustomerCard";
 import { featureFlag_Debug_View } from "../../config/featureFlags";
 
