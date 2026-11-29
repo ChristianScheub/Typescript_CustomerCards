@@ -6,10 +6,6 @@ import licensesData from "./licenses.json";
 interface LicenseInfo {
     licenses: string;
     repository: string;
-    publisher?: string;
-    url?: string;
-    path: string;
-    licenseFile: string;
   }
   
   interface LicensesObject {
@@ -29,7 +25,10 @@ const UsedLibsListContainer: React.FC = () => {
   const { t } = useTranslation();
 
   const npmModules: NpmModule[] = Object.entries(licensesData as unknown as LicensesObject).map(([key, value]) => {
-    const [name, version] = key.split('@');
+    // Split at the last "@" so scoped packages (@scope/name@1.2.3) keep their name
+    const separator = key.lastIndexOf('@');
+    const name = key.slice(0, separator);
+    const version = key.slice(separator + 1);
     return {
       name,
       version: version,

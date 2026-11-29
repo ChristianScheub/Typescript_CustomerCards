@@ -1,8 +1,0 @@
-# Ignore build outputs and platform artifacts
-node_modules/
-dist/
-android/**/build/
-android/**/app/build/
-ios/**/Pods/
-public/
-app-release.apk

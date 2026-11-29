@@ -135,53 +135,69 @@ Your app is ready to be deployed!
 ### `npx cap sync `
 Sync the build app to the android and ios folder. Run it after `npm run build`. 
 
-### `npx license-checker --json --production --out licenses.json`
-Generate the JSON with the licenses of the NPM packages used. This can then replace the existing license json under /legal/usedLibs.
+### `npm run prebuild`
+Runs automatically before `npm run build` and regenerates `src/legal/usedLibs/licenses.json` (production dependencies only) with `@lizenz/checker`, the maintained successor of `license-checker` (same CLI and JSON format). The app shows this list under Settings → open source modules.
 
+## Releases
+
+Versions have a single source of truth: the `version` field in `package.json`. `scripts/ciVersion.js` derives everything else in CI:
+
+| Output | Example | Used for |
+|--------|---------|----------|
+| `VERSION_NAME` | `1.1.5` | Android `versionName`, iOS `MARKETING_VERSION` |
+| `VERSION_CODE` | `10105` | Android `versionCode` (`MAJOR*10000 + MINOR*100 + PATCH`) |
+| `IOS_BUILD_NUMBER` | `10105.42` | iOS `CURRENT_PROJECT_VERSION` (version code + workflow run number) |
+
+### Release steps
+
+```bash
+npm version 1.1.6 --no-git-tag-version   # bumps package.json + package-lock.json
+# commit, open a PR, merge it into main
+```
+
+On every push to `main`, `.github/workflows/release-on-merge.yml` checks whether a tag `v<version>` exists. If it does not, the workflow creates the tag and the GitHub release and then starts:
+
+- `release-AND-gitHub.yml`: signed APK + AAB attached to the GitHub release
+- `release-iOS-appStore.yml`: IPA uploaded to TestFlight and attached to the GitHub release
+
+A merge without a version bump does not release anything. Pushing a tag `v<version>` manually still starts both release workflows directly; the tag must match `package.json`. The version fallbacks in `android/app/build.gradle` and the Xcode project only apply to local builds.
+
+`scripts/ciDecodeSecret.js` decodes the base64 signing secrets for iOS. It tolerates common copy-and-paste defects (the zsh `%` end-of-line marker, quotes, line breaks, URL-safe base64) and logs only metadata. Expected secret format: `base64 -i <file> | tr -d "\n"`.
 
 # Used NPM Modules
 According to the command npm list You can see the deeper NPM modules used and which of these are used in the licenses.json.
-<br /> ├── @capacitor-community/admob@8.0.0
-<br /> ├── @capacitor-mlkit/barcode-scanning@8.0.1
-<br /> ├── @capacitor/android@8.3.1
-<br /> ├── @capacitor/cli@8.3.1
-<br /> ├── @capacitor/core@8.3.1
-<br /> ├── @capacitor/filesystem@8.1.2
-<br /> ├── @capacitor/ios@8.3.1
-<br /> ├── @capacitor/share@8.0.1
-<br /> ├── @capacitor/status-bar@8.0.2
+<br /> ├── @capacitor-community/admob@8.3.0
+<br /> ├── @capacitor-mlkit/barcode-scanning@8.2.2
+<br /> ├── @capacitor/android@8.6.3
+<br /> ├── @capacitor/cli@8.6.3
+<br /> ├── @capacitor/core@8.6.3
+<br /> ├── @capacitor/filesystem@8.1.6
+<br /> ├── @capacitor/ios@8.6.3
+<br /> ├── @capacitor/share@8.0.3
+<br /> ├── @capacitor/status-bar@8.0.4
 <br /> ├── @emotion/react@11.14.0
 <br /> ├── @emotion/styled@11.14.1
-<br /> ├── @eslint/js@9.39.4
-<br /> ├── @mui/icons-material@7.3.10
-<br /> ├── @mui/material@7.3.10
-<br /> ├── @testing-library/react@16.3.2
-<br /> ├── @types/qrcode@1.5.6
-<br /> ├── @types/react-dom@19.2.3
-<br /> ├── @types/react@19.2.14
-<br /> ├── @typescript-eslint/eslint-plugin@8.58.2
-<br /> ├── @typescript-eslint/parser@8.58.2
-<br /> ├── @vitejs/plugin-react@6.0.1
-<br /> ├── @zxing/library@0.21.3
-<br /> ├── bootstrap@5.3.8
-<br /> ├── bwip-js@4.10.1
-<br /> ├── canvas@3.2.3
+<br /> ├── @eslint/js@10.0.1
+<br /> ├── @lizenz/checker@0.0.2
+<br /> ├── @mui/material@9.6.0
+<br /> ├── @types/react-dom@19.3.0
+<br /> ├── @types/react@19.3.3
+<br /> ├── @vitejs/plugin-react@6.3.0
+<br /> ├── bootstrap@5.3.9
+<br /> ├── bwip-js@4.11.4
 <br /> ├── eslint-plugin-react-hooks@7.1.1
-<br /> ├── eslint-plugin-react-refresh@0.5.2
-<br /> ├── eslint@9.39.4
-<br /> ├── globals@17.5.0
-<br /> ├── i18next-browser-languagedetector@8.2.1
-<br /> ├── i18next@25.10.10
-<br /> ├── qr-scanner@1.4.2
-<br /> ├── react-barcode@1.6.1
+<br /> ├── eslint-plugin-react-refresh@0.5.8
+<br /> ├── eslint@10.16.0
+<br /> ├── globals@17.14.0
+<br /> ├── i18next-browser-languagedetector@8.3.1
+<br /> ├── i18next@27.2.10
 <br /> ├── react-bootstrap@2.10.10
-<br /> ├── react-dom@19.2.5
-<br /> ├── react-i18next@16.6.6
-<br /> ├── react-icons@5.6.0
-<br /> ├── react-qr-code@2.0.18
-<br /> ├── react-router-dom@7.14.1
-<br /> ├── react@19.2.5
-<br /> ├── styled-components@6.4.0
-<br /> ├── typescript-eslint@8.58.2
-<br /> ├── typescript@5.9.3
-<br /> └── vite@8.0.8
+<br /> ├── react-dom@19.3.1
+<br /> ├── react-i18next@18.0.3
+<br /> ├── react-icons@5.7.0
+<br /> ├── react-qr-code@2.2.0
+<br /> ├── react-router-dom@7.18.7
+<br /> ├── react@19.3.1
+<br /> ├── typescript-eslint@8.74.0
+<br /> ├── typescript@6.0.3
+<br /> └── vite@8.4.0

@@ -12,24 +12,24 @@ export const ScannerComponent: React.FC<ScannerProps> = ({ onScan }) => {
   const { t } = useTranslation();
 
 
-  const requestPermissions = async (): Promise<boolean> => {
-    try {
-      const { camera } = await BarcodeScanner.requestPermissions();
-      return camera === "granted" || camera === "limited";
-    } catch (error) {
-      Logger.error("Fehler bei der Berechtigungsanfrage: " + error);
-      return false;
-    }
-  };
-
-  const presentAlert = async () => {
-    window.alert(
-      t("barcodeScanner_permissionDenied") ||
-        "Bitte erteile die Kameraberechtigung, um den Barcode-Scanner zu verwenden."
-    );
-  };
-
   useEffect(() => {
+    const requestPermissions = async (): Promise<boolean> => {
+      try {
+        const { camera } = await BarcodeScanner.requestPermissions();
+        return camera === "granted" || camera === "limited";
+      } catch (error) {
+        Logger.error("Fehler bei der Berechtigungsanfrage: " + error);
+        return false;
+      }
+    };
+
+    const presentAlert = async () => {
+      window.alert(
+        t("barcodeScanner_permissionDenied") ||
+          "Bitte erteile die Kameraberechtigung, um den Barcode-Scanner zu verwenden."
+      );
+    };
+
     const startScan = async () => {
       try {
         // Prüfe, ob Barcode-Scanning unterstützt wird

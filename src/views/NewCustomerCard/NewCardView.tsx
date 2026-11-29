@@ -1,7 +1,8 @@
 import React from "react";
 import { ScannerComponent } from "../../ui/Scanner";
 import MaterialInput from "../../ui/MaterialInput";
-import FloatingBtn, { ButtonAlignment } from "../../ui/floatingBtn/floatingBtn";
+import FloatingBtn from "../../ui/floatingBtn/floatingBtn";
+import { ButtonAlignment } from "../../ui/floatingBtn/buttonAlignment";
 import { FaRegSave } from "react-icons/fa";
 import { CardType } from "../../types/BarcodeTypes";
 import { featureFlag_Debug_View } from "../../config/featureFlags";
