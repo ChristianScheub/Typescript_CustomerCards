@@ -33,7 +33,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v6
         with:
-          distribution: 'temurin'
+          distribution: 'microsoft'
           java-version: '21'
 
       - name: Derive version (tag must match package.json)
